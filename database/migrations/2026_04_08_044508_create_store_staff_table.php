@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('store_staff', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('store_id')->constrained()->cascadeOnDelete();
+            $table->enum('role', ['director', 'manager', 'cashier', 'kitchen', 'runner']);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['user_id', 'store_id']);
+            $table->index('store_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('store_staff');
+    }
+};
